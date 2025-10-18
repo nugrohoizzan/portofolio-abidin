@@ -1,0 +1,1449 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Portfolio | Abidin</title>
+    <link rel="stylesheet" href="style.css">
+    <!-- Font Awesome 6 CDN -->
+<link
+  rel="stylesheet"
+  href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"
+/>
+
+    <style>
+    /* ===== CONTACT SECTION ===== */
+.contact-section {
+  background: #1e1e1e;
+  color: #fff;
+  padding: 80px 10%;
+  border-radius: 40px 40px 0 0;
+}
+
+.contact-container {
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+/* === HEADER === */
+.contact-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  margin-bottom: 50px;
+}
+
+.contact-header h2 {
+  font-size: 2.8rem;
+  font-weight: 600;
+  color: #fff;
+}
+
+.contact-header .highlight {
+  color: #ff4b2b;
+}
+
+.hire-btn {
+  background: #ff4b2b;
+  color: #fff;
+  font-weight: 600;
+  padding: 12px 26px;
+  border-radius: 30px;
+  text-decoration: none;
+  transition: all 0.3s ease;
+}
+
+.hire-btn:hover {
+  background: #e04122;
+  transform: translateY(-2px);
+}
+
+/* === BODY === */
+.contact-body {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 50px;
+}
+
+/* === LEFT SIDE === */
+.contact-left {
+  flex: 1;
+  text-align: center;
+}
+
+.contact-photo {
+  width: 180px;
+  height: 180px;
+  border-radius: 50%;
+  object-fit: cover;
+  margin-bottom: 20px;
+}
+
+.contact-info {
+  text-align: center;
+}
+
+.contact-name {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  font-size: 1.1rem;
+  margin-bottom: 10px;
+}
+
+.icon-circle {
+  background: #ff4b2b;
+  color: #fff;
+  border-radius: 50%;
+  font-weight: 700;
+  padding: 6px 12px;
+}
+
+.contact-quote {
+  font-size: 1rem;
+  color: #ddd;
+  line-height: 1.6;
+  max-width: 400px;
+  margin: 0 auto;
+}
+
+/* === RIGHT SIDE === */
+.contact-right {
+  flex: 1;
+  display: flex;
+  justify-content: center;
+  gap: 35px;
+}
+
+.social-icon {
+  width: 75px;
+  height: 75px;
+  border-radius: 20px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-size: 2rem;
+  text-decoration: none;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.social-icon:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.3);
+}
+
+.social-icon.email {
+  background: #7b7b8e;
+  color: #fff;
+}
+.social-icon.linkedin {
+  background: #ff4b2b;
+  color: #fff;
+}
+.social-icon.instagram {
+  background: #fff9f2;
+  color: #ff4b2b;
+}
+
+/* === GARIS PEMBATAS === */
+.contact-divider {
+  width: 100%;
+  height: 1.2px;
+  background: #444;
+  margin: 30px 0 50px;
+}
+
+/* === FOOTER === */
+.footer-text {
+  border-top: 1px solid #444;
+  margin-top: 60px;
+  padding-top: 20px;
+  color: #ccc;
+  font-size: 0.9rem;
+  text-align: center;
+}
+.footer-text span {
+  color: #ff4b2b;
+}
+
+/* ===== EXPERIENCE POPUP ===== */
+.experience-popup {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.8);
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  padding-top: 60px;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.4s ease;
+  z-index: 300;
+}
+
+.experience-popup.active {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.experience-popup-content {
+  background: #fff;
+  color: #111;
+  border-radius: 20px;
+  max-width: 950px;
+  width: 90%;
+  max-height: 85vh;
+  overflow-y: auto;
+  padding: 40px 30px 50px;
+  position: relative;
+  transform: translateY(40px);
+  transition: transform 0.4s ease;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+}
+
+.experience-popup.active .experience-popup-content {
+  transform: translateY(0);
+}
+
+.close-exp-popup {
+  position: absolute;
+  top: 16px;
+  right: 22px;
+  font-size: 2.2rem;
+  background: none;
+  border: none;
+  color: #ed6b23;
+  cursor: pointer;
+  font-weight: bold;
+  transition: color 0.3s ease;
+}
+.close-exp-popup:hover {
+  color: #c5551e;
+}
+
+.experience-popup-content h2 {
+  font-size: 2rem;
+  color: #111;
+  margin-bottom: 10px;
+  font-weight: 800;
+  text-align: center;
+}
+.exp-popup-period {
+  text-align: center;
+  color: #666;
+  margin-bottom: 5px;
+  font-weight: 500;
+}
+.exp-popup-org {
+  text-align: center;
+  color: #ed6b23;
+  font-weight: 600;
+  margin-bottom: 20px;
+}
+.experience-popup-content img {
+  width: 100%;
+  max-height: 340px;
+  object-fit: cover;
+  border-radius: 16px;
+  margin-bottom: 25px;
+}
+.exp-popup-desc {
+  font-size: 15px;
+  color: #333;
+  line-height: 1.7;
+  text-align: justify;
+}
+
+/* Scrollbar */
+.experience-popup-content::-webkit-scrollbar {
+  width: 8px;
+}
+.experience-popup-content::-webkit-scrollbar-thumb {
+  background-color: #ed6b23;
+  border-radius: 6px;
+}
+
+/* ===== PROJECT DETAIL POPUP STYLE ===== */
+.detail-popup {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.75);
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  padding-top: 60px;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.4s ease;
+  z-index: 300;
+}
+
+.detail-popup.active {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.detail-content {
+  background: #fff;
+  color: #111;
+  border-radius: 20px;
+  max-width: 900px;
+  width: 90%;
+  max-height: 85vh;
+  overflow-y: auto;
+  padding: 30px;
+  position: relative;
+  transform: translateY(30px);
+  transition: transform 0.4s ease;
+  box-shadow: 0 8px 30px rgba(0,0,0,0.25);
+}
+
+.detail-popup.active .detail-content {
+  transform: translateY(0);
+}
+
+.close-detail {
+  position: sticky;
+  top: 0;
+  right: 0;
+  margin-left: auto;
+  display: block;
+  font-size: 2rem;
+  background: rgba(255,255,255,0.9);
+  border: none;
+  color: #ff4b2b;
+  cursor: pointer;
+  font-weight: bold;
+  transition: 0.3s ease;
+  border-radius: 50%;
+  padding: 4px 10px;
+}
+
+.close-detail:hover {
+  background: #fff;
+  color: #e04122;
+}
+
+.detail-content img {
+  width: 100%;
+  height: 300px;
+  object-fit: cover;
+  border-radius: 15px;
+  margin-bottom: 20px;
+}
+
+.detail-content h2 {
+  font-size: 1.8rem;
+  font-weight: 700;
+  color: #111;
+  margin-bottom: 8px;
+}
+
+.year-text {
+  font-size: 1rem;
+  font-weight: 600;
+  color: #666;
+  margin-bottom: 20px;
+}
+
+.detail-description {
+  font-size: 1rem;
+  line-height: 1.7;
+  color: #333;
+  text-align: justify;
+}
+
+.detail-description ul {
+  margin-left: 20px;
+  margin-bottom: 20px;
+}
+
+.detail-description li {
+  margin-bottom: 6px;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .experience-popup-content {
+    padding: 30px 20px 40px;
+  }
+  .experience-popup-content h2 {
+    font-size: 1.6rem;
+  }
+  .experience-popup-content img {
+    max-height: 240px;
+  }
+}
+
+
+/* ===== RESPONSIVE DESIGN ===== */
+@media (max-width: 992px) {
+  .contact-header {
+    flex-direction: column;
+    text-align: center;
+    gap: 20px;
+  }
+
+  .contact-header h2 {
+    font-size: 2.2rem;
+  }
+
+  .contact-body {
+    flex-direction: column;
+    gap: 40px;
+  }
+
+  .social-icon {
+    width: 65px;
+    height: 65px;
+    font-size: 1.8rem;
+  }
+}
+
+@media (max-width: 576px) {
+  .contact-section {
+    padding: 60px 6%;
+  }
+
+  .contact-header h2 {
+    font-size: 1.8rem;
+  }
+
+  .hire-btn {
+    padding: 8px 18px;
+    font-size: 0.9rem;
+  }
+
+  .contact-photo {
+    width: 130px;
+    height: 130px;
+  }
+
+  .social-icon {
+    width: 55px;
+    height: 55px;
+    font-size: 1.4rem;
+  }
+
+  .contact-quote {
+    font-size: 0.9rem;
+    line-height: 1.4;
+  }
+
+  .footer-text {
+    font-size: 0.8rem;
+  }
+}
+    </style>
+   
+  </head>
+
+  <body>
+    <!-- ===== Navbar ===== -->
+    <nav class="navbar" role="navigation" aria-label="Main navigation">
+      <!-- Toggle on the left -->
+      <button class="nav-toggle" aria-label="Toggle menu" aria-expanded="false" id="navToggle">
+        <span class="bar"></span>
+      </button>
+
+      <!-- Desktop left links (hidden on mobile) -->
+      <ul class="nav-left" id="navLeftDesktop">
+        <li><a href="#home" class="active">Home</a></li>
+        <li><a href="#about">About</a></li>
+        
+      </ul>
+
+      <!-- center logo (hidden on mobile) -->
+      <div class="nav-center" id="navCenterDesktop">
+        <div class="logo">
+          <span class="circle">A</span>
+          <span>Abidin</span>
+        </div>
+      </div>
+
+      <!-- Desktop right links (hidden on mobile) -->
+      <ul class="nav-right" id="navRightDesktop">
+        <li><a href="#experience">Experience</a></li>
+        <li><a href="#project">Project</a></li>
+      
+      </ul>
+    </nav>
+
+    <!-- Mobile menu panel (appears when toggle active) -->
+    <div class="mobile-menu" id="mobileMenu" aria-hidden="true">
+      <div class="menu-row">
+        <a href="#home" class="mobile-link">Home</a>
+        <a href="#about" class="mobile-link">About</a>
+        <a href="#experience" class="mobile-link">Experience</a>
+        <a href="#project" class="mobile-link">Project</a>
+      </div>
+    </div><br>
+
+    <!-- ===== Hero Section ===== -->
+    <section id="home" class="hero">
+      <div class="hello">👋 Hello</div><br>
+      <h1>I’m <span class="highlight-text">Abidin,</span><br>Fresh Graduate</h1>
+
+      <div class="hero-content">
+        <div class="hero-left">
+          <div class="quote-icon">❝</div>
+          <p class="desc">
+            I have a high level of enthusiasm and motivation for my work, and I am
+            always eager to learn new things. My experience from various projects and
+            organizations has equipped me with strong project management skills and
+            the ability to work effectively in a team.
+          </p>
+          <div class="project" style="margin-top:18px;">
+            <h3>30+</h3>
+            <p>Project <span>Done</span></p>
+          </div>
+        </div>
+
+        <div class="hero-center">
+          <div class="image-wrapper">
+            <div class="circle-bg"></div>
+            <img src="assets/abidin6.png" alt="Abidin" class="profile-img" />
+          </div>
+        </div>
+
+        <div class="hero-right">
+          <div class="ready">
+            <h3><span>Ready</span> To Work</h3>
+            <p>As Soon As Possible</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+ <!-- ===== About Section ===== -->
+<section class="about-section fade-in-on-scroll" id="about">
+  <div class="about-container">
+
+    <div class="about-image desktop-only">
+      <img src="assets/abidin5.jpg" alt="Graduation Photo">
+    </div>
+
+    <div class="about-text">
+      <h2>
+        Come’s Take a Look at<br>
+        <span>My <span class="highlight">Profile</span></span>
+      </h2>
+
+      <!-- Gambar hanya tampil di mobile -->
+      <div class="about-image mobile-only">
+        <img src="assets/abidin5.jpg" alt="Graduation Photo">
+      </div>
+
+      <p>
+        Fresh graduate with a Bachelor's degree in International Program of Economics and Development Studies 
+        from Jenderal Soedirman University. Throughout my studies, I actively participated in various organizations, 
+        which allowed me to hone my skills in Project Management and Team Leadership.
+      </p>
+
+      <p>
+        I have a strong background in strategic planning, team coordination, and data analysis. I excel at leading diverse teams 
+        and managing complex projects from start to finish, ensuring every detail aligns with the final objective. 
+        My experience as a Team Manager for national-level events and as a Research Enumerator has significantly enhanced my skills 
+        in resource management, logistical coordination, and comprehensive data reporting.
+      </p>
+
+      <p>
+        I am highly proficient in Microsoft Office Suite, Google Workspace, and Canva. I am eager to advance my career 
+        in the fields of Project Management, Team Leadership, Data Collection & Analysis, and Strategic Planning.
+      </p>
+
+      <a href="https://drive.google.com/drive/folders/1aCGu4p-C76au6rTZdcxXuVrWZSf1Dn59" class="hire-btn">Hire me ↗</a>
+    </div>
+
+  </div>
+</section>
+
+
+    <!-- ===== Experience Section ===== -->
+    <section id="experience" class="experience-section fade-in-on-scroll">
+      <div class="exp-header">
+        <h2>My<span> Experience</span></h2>
+        <p>
+          Project_Management | Management_Logistic | Team_Management |
+          Leadership | Graphic_Design | Team_Work | Team_Leadership | Human_Resource
+        </p>
+      </div>
+
+      <div class="experience-container">
+        <!-- Card 1 -->
+        <div class="exp-card">
+          <div class="exp-header-card">
+            <h3>President</h3>
+            <p>(2023–2024)</p>
+            <span>PPS Betako Merpati Putih<br>Jenderal Soedirman University</span>
+          </div>
+          <img src="assets/experience1.jpg" alt="President Experience">
+          <div class="arrow-btn">↗</div>
+        </div>
+
+        <!-- Card 2 -->
+        <div class="exp-card highlight">
+          <div class="exp-header-card">
+            <h3>Head Division</h3>
+            <p>(2022–2024)</p>
+            <span>Laboratorium Pengembangan IESP<br>Jenderal Soedirman University</span>
+          </div>
+          <img src="assets/experience2.jpg" alt="Head Division Experience">
+          <div class="arrow-btn">↗</div>
+        </div>
+
+        <!-- Card 3 -->
+        <div class="exp-card">
+          <div class="exp-header-card">
+            <h3>Internship</h3>
+            <p>(2024)</p>
+            <span>PT Uba Uhud International &<br>CV Wimi Fu International</span>
+          </div>
+          <img src="assets/experience3.jpg" alt="Internship Experience">
+          <div class="arrow-btn">↗</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== Experience Detail Popup ===== -->
+<div class="experience-popup" id="experiencePopup">
+  <div class="experience-popup-content">
+    <button class="close-exp-popup" id="closeExpPopup">&times;</button>
+    <h2 id="expPopupTitle"></h2>
+    <p class="exp-popup-period" id="expPopupPeriod"></p>
+    <p class="exp-popup-org" id="expPopupOrg"></p>
+    <img id="expPopupImage" alt="Experience Detail Image">
+    <div class="exp-popup-desc" id="expPopupDesc"></div>
+  </div>
+</div>
+
+
+<!-- ===== PROJECT SECTION ===== -->
+<section id="project" class="project-section fade-in-on-scroll">
+  <div class="project-header">
+    <h2>
+      Let’s Have a Look<br>
+      my <span class="highlight">Projects</span>
+    </h2>
+    <a href="#contact" class="see-more-btn">See More ↗</a>
+  </div>
+
+  <hr class="divider" />
+
+  <div class="project-carousel">
+    <button class="nav-btn left" id="prevProject" aria-label="Previous project">❮</button>
+    <div class="project-wrapper" id="projectWrapper">
+
+      <!-- Project Card 1 -->
+      <div class="project-card">
+        <div class="card-thumb"><img src="assets/abidin10.JPG" alt="Project 1"></div>
+        <div class="year-badge">2022</div>
+        <div class="card-title"><h3>Pekan Olahraga Soedirman</h3></div>
+      </div>
+
+      <!-- Project Card 2 -->
+      <div class="project-card">
+        <div class="card-thumb"><img src="assets/abidin22.jpg" alt="Project 2"></div>
+        <div class="year-badge">2022</div>
+        <div class="card-title"><h3>Kaleidoskop Vol.II x BULOG</h3></div>
+      </div>
+
+      <!-- Project Card 3 -->
+      <div class="project-card">
+        <div class="card-thumb"><img src="assets/abidin21.jpg" alt="Project 3"></div>
+        <div class="year-badge">2022</div>
+        <div class="card-title"><h3>Rektor Cup Unsoed</h3></div>
+      </div>
+
+      <!-- Project Card 4 -->
+      <div class="project-card">
+        <div class="card-thumb"><img src="assets/abidin11.jpg" alt="Project 4"></div>
+        <div class="year-badge">2022</div>
+        <div class="card-title"><h3>Lawang Sewu Championship</h3></div>
+      </div>
+
+      <!-- Project Card 5 -->
+      <div class="project-card">
+        <div class="card-thumb"><img src="assets/abidin13.JPG" alt="Project 5"></div>
+        <div class="year-badge">2023</div>
+        <div class="card-title"><h3>Kemah Raya MP Cabang Banyumas</h3></div>
+      </div>
+
+      <!-- Project Card 6 -->
+      <div class="project-card">
+        <div class="card-thumb"><img src="assets/abidin12.jpg" alt="Project 6"></div>
+        <div class="year-badge">2023</div>
+        <div class="card-title"><h3>Kaleidoskop Vol.II x Bank Indonesia</h3></div>
+      </div>
+
+      <!-- Project Card 7 -->
+      <div class="project-card">
+        <div class="card-thumb"><img src="assets/abidin16.jpg" alt="Project 7"></div>
+        <div class="year-badge">2022-2024</div>
+        <div class="card-title"><h3>Assistant Coach Extracurricular</h3></div>
+      </div>
+
+      <!-- Project Card 8 -->
+      <div class="project-card">
+        <div class="card-thumb"><img src="assets/abidin14.jpg" alt="Project 8"></div>
+        <div class="year-badge">2024</div>
+        <div class="card-title"><h3>Personal Project @wontonroronoa</h3></div>
+      </div>
+
+      <!-- Project Card 9 -->
+      <div class="project-card">
+        <div class="card-thumb"><img src="assets/abidin15.jpg" alt="Project 9"></div>
+        <div class="year-badge">2024</div>
+        <div class="card-title"><h3>Enumerator LPPM Unsoed</h3></div>
+      </div>
+
+      <!-- Project Card 10 -->
+      <div class="project-card">
+        <div class="card-thumb"><img src="assets/avidin22.jpg" alt="Project 10"></div>
+        <div class="year-badge">2024</div>
+        <div class="card-title"><h3>Drafting Assistant RIPJPID Purbalingga</h3></div>
+      </div>
+
+      <!-- Project Card 11 -->
+      <div class="project-card">
+        <div class="card-thumb"><img src="assets/abidin20.JPG" alt="Project 11"></div>
+        <div class="year-badge">2024</div>
+        <div class="card-title"><h3>Mid Year International Conference</h3></div>
+      </div>
+
+      <!-- Project Card 12 -->
+      <div class="project-card">
+        <div class="card-thumb"><img src="assets/abidin19.jpg" alt="Project 12"></div>
+        <div class="year-badge">2024</div>
+        <div class="card-title"><h3>Commite POPDA dan O2SN Banyumas</h3></div>
+      </div>
+
+      <!-- Project Card 13 -->
+      <div class="project-card">
+        <div class="card-thumb"><img src="assets/abidin18.jpg" alt="Project 13"></div>
+        <div class="year-badge">2022</div>
+        <div class="card-title"><h3>Coaching Clinic Pengda Jateng</h3></div>
+      </div>
+
+      <!-- Project Card 14 -->
+      <div class="project-card">
+        <div class="card-thumb"><img src="assets/abidin17.JPG" alt="Project 14"></div>
+        <div class="year-badge">2023-2024</div>
+        <div class="card-title"><h3>Soedirman Student Summit</h3></div>
+      </div>
+
+    </div> <!-- ✅ Tutup project-wrapper -->
+
+    <button class="nav-btn right" id="nextProject" aria-label="Next project">❯</button>
+  </div>
+</section>
+
+<!-- ===== PROJECT POPUP (FULL VIEW) ===== -->
+<div id="projectPopup" class="project-popup">
+  <div class="popup-content">
+    <button class="close-popup" id="closePopup">&times;</button>
+    <h2 class="popup-title">All Projects</h2>
+    <div class="popup-grid">
+      <!-- Semua card (1–14) muncul di sini -->
+      <div class="popup-card"><img src="assets/abidin10.JPG" alt=""><h3>Pekan Olahraga Soedirman</h3></div>
+      <div class="popup-card"><img src="assets/abidin22.jpg" alt=""><h3>Kaleidoskop Vol.II x BULOG</h3></div>
+      <div class="popup-card"><img src="assets/abidin21.jpg" alt=""><h3>Rektor Cup Unsoed</h3></div>
+      <div class="popup-card"><img src="assets/abidin11.jpg" alt=""><h3>Lawang Sewu Championship</h3></div>
+      <div class="popup-card"><img src="assets/abidin13.JPG" alt=""><h3>Kemah Raya MP Cabang Banyumas</h3></div>
+      <div class="popup-card"><img src="assets/abidin12.jpg" alt=""><h3>Kaleidoskop Vol.II x Bank Indonesia</h3></div>
+      <div class="popup-card"><img src="assets/abidin16.jpg" alt=""><h3>Assistant Coach Extracurricular</h3></div>
+      <div class="popup-card"><img src="assets/abidin14.jpg" alt=""><h3>Personal Project @wontonroronoa</h3></div>
+      <div class="popup-card"><img src="assets/abidin15.jpg" alt=""><h3>Enumerator LPPM Unsoed</h3></div>
+      <div class="popup-card"><img src="assets/avidin22.jpg" alt=""><h3>Drafting Assistant RIPJPID Purbalingga</h3></div>
+      <div class="popup-card"><img src="assets/abidin20.JPG" alt=""><h3>Mid Year International Conference</h3></div>
+      <div class="popup-card"><img src="assets/abidin19.jpg" alt=""><h3>Commite POPDA dan O2SN Banyumas</h3></div>
+      <div class="popup-card"><img src="assets/abidin18.jpg" alt=""><h3>Coaching Clinic Pengda Jateng</h3></div>
+      <div class="popup-card"><img src="assets/abidin17.JPG" alt=""><h3>Soedirman Student Summit</h3></div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== PROJECT DETAIL POPUP ===== -->
+<div id="detailPopup" class="detail-popup">
+  <div class="detail-content">
+    <button class="close-detail" id="closeDetail">&times;</button>
+    <img id="detailImage" src="" alt="Project Image">
+    <h2 id="detailTitle"></h2>
+    <p class="year-text" id="detailYear"></p>
+    <div id="detailDescription" class="detail-description"></div>
+  </div>
+</div>
+
+<!-- ===== CONTACT SECTION ===== -->
+<section id="contact" class="contact-section">
+  <div class="contact-container">
+    <div class="contact-header">
+      <h2>Let’s <span class="highlight">Connect</span> there</h2>
+      <a href="https://drive.google.com/drive/folders/1aCGu4p-C76au6rTZdcxXuVrWZSf1Dn59" class="hire-btn">Hire me ↗</a>
+    </div>
+    <div class="contact-divider"></div>
+    <div class="contact-body">
+      <!-- LEFT SIDE -->
+      <div class="contact-left">
+        <img src="assets/abidin2.jpg" alt="Abidin" class="contact-photo" />
+        <div class="contact-info">
+          <div class="contact-name">
+            <span class="icon-circle">A</span>
+            <strong>Abidin</strong>
+          </div>
+          <p class="contact-quote">“Little bit more higher, I know you will make it.”</p>
+        </div>
+      </div>
+
+      <!-- RIGHT SIDE -->
+      <div class="contact-right">
+        <a href="mailto:mzabidinrosyada@gmail.com" target="_blank" class="social-icon email" title="Email">
+          <i class="fa-solid fa-envelope"></i>
+        </a>
+        <a href="https://linkedin.com/in/abidin-rosyada" target="_blank" class="social-icon linkedin" title="LinkedIn">
+          <i class="fa-brands fa-linkedin-in"></i>
+        </a>
+        <a href="https://instagram.com/abidinrosyada_" target="_blank" class="social-icon instagram" title="Instagram">
+          <i class="fa-brands fa-instagram"></i>
+        </a>
+      </div>
+    </div>
+
+    <p class="footer-text">Copyright © 2025 <span>Abidin.</span></p>
+  </div>
+</section>
+
+<!-- Font Awesome -->
+<script src="https://kit.fontawesome.com/a076d05399.js" crossorigin="anonymous"></script>
+<script>
+  // ======================
+  // NAVIGATION MENU
+  // ======================
+  (function () {
+    const navToggle = document.getElementById('navToggle');
+    const mobileMenu = document.getElementById('mobileMenu');
+
+    function openMenu() {
+      navToggle.classList.add('open');
+      navToggle.setAttribute('aria-expanded', 'true');
+      mobileMenu.classList.add('open');
+      mobileMenu.setAttribute('aria-hidden', 'false');
+    }
+
+    function closeMenu() {
+      navToggle.classList.remove('open');
+      navToggle.setAttribute('aria-expanded', 'false');
+      mobileMenu.classList.remove('open');
+      mobileMenu.setAttribute('aria-hidden', 'true');
+    }
+
+    navToggle.addEventListener('click', function () {
+      const isOpen = navToggle.classList.contains('open');
+      if (isOpen) closeMenu(); else openMenu();
+    });
+
+    document.querySelectorAll('.mobile-link').forEach(link => {
+      link.addEventListener('click', closeMenu);
+    });
+
+    window.addEventListener('resize', () => {
+      if (window.innerWidth > 900) closeMenu();
+    });
+
+    window.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') closeMenu();
+    });
+  })();
+
+
+  // ======================
+  // ACTIVE SECTION HIGHLIGHT ON SCROLL
+  // ======================
+  document.addEventListener("DOMContentLoaded", function () {
+    const sections = document.querySelectorAll("section");
+    const navLinks = document.querySelectorAll("nav ul li a, .mobile-menu a");
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            // Hapus semua active class
+            navLinks.forEach((link) => link.classList.remove("active"));
+
+            // Tambahkan active pada link yang sesuai
+            const activeLink = document.querySelector(
+              `nav a[href="#${entry.target.id}"], .mobile-menu a[href="#${entry.target.id}"]`
+            );
+            if (activeLink) activeLink.classList.add("active");
+          }
+        });
+      },
+      {
+        threshold: 0.6, // 60% dari section terlihat baru dianggap aktif
+      }
+    );
+
+    sections.forEach((section) => observer.observe(section));
+  });
+
+
+  // ======================
+  // EXPERIENCE CAROUSEL
+  // ======================
+  (function () {
+    const containerSelector = '.experience-container';
+    const cardSelector = '.exp-card';
+    const MOBILE_BREAK = 900;
+
+    function centerCardAtIndex(index, behavior = 'auto') {
+      const container = document.querySelector(containerSelector);
+      if (!container) return;
+
+      const cards = container.querySelectorAll(cardSelector);
+      if (!cards || cards.length === 0) return;
+
+      const target = cards[index];
+      if (!target) return;
+
+      const containerRect = container.getBoundingClientRect();
+      const targetRect = target.getBoundingClientRect();
+
+      const offset = (targetRect.left - containerRect.left) + container.scrollLeft;
+      let left = Math.round(offset - (container.clientWidth - target.clientWidth) / 2);
+
+      const maxScroll = container.scrollWidth - container.clientWidth;
+      left = Math.max(0, Math.min(left, maxScroll));
+
+      container.scrollTo({ left, behavior });
+
+      cards.forEach((card, i) => {
+        card.classList.remove('active', 'inactive');
+        if (i === index) card.classList.add('active');
+        else card.classList.add('inactive');
+      });
+    }
+
+    function initExperienceStart() {
+      const container = document.querySelector(containerSelector);
+      if (!container) return;
+      const cards = container.querySelectorAll(cardSelector);
+      if (!cards || cards.length === 0) return;
+
+      if (window.innerWidth <= MOBILE_BREAK) {
+        container.scrollLeft = 0;
+        centerCardAtIndex(0, 'auto');
+        container.style.overflowX = 'auto';
+      } else {
+        container.scrollLeft = 0;
+      }
+    }
+
+    window.addEventListener('DOMContentLoaded', initExperienceStart);
+    window.addEventListener('load', initExperienceStart);
+
+    let resizeTimer;
+    window.addEventListener('resize', () => {
+      clearTimeout(resizeTimer);
+      resizeTimer = setTimeout(() => {
+        if (window.innerWidth <= MOBILE_BREAK) centerCardAtIndex(0, 'auto');
+      }, 150);
+    });
+
+    window.addEventListener('keydown', (e) => {
+      const container = document.querySelector(containerSelector);
+      if (!container || window.innerWidth > MOBILE_BREAK) return;
+      const cards = container.querySelectorAll(cardSelector);
+      if (!cards || cards.length === 0) return;
+
+      const center = container.scrollLeft + container.clientWidth / 2;
+      let closestIndex = 0;
+      let closestDist = Infinity;
+
+      cards.forEach((c, i) => {
+        const cCenter = c.offsetLeft + c.clientWidth / 2;
+        const dist = Math.abs(cCenter - center);
+        if (dist < closestDist) {
+          closestDist = dist;
+          closestIndex = i;
+        }
+      });
+
+      if (e.key === 'ArrowRight') {
+        const next = Math.min(cards.length - 1, closestIndex + 1);
+        centerCardAtIndex(next, 'smooth');
+      } else if (e.key === 'ArrowLeft') {
+        const prev = Math.max(0, closestIndex - 1);
+        centerCardAtIndex(prev, 'smooth');
+      }
+    });
+
+    (function addTouchEndSnap() {
+      const container = document.querySelector(containerSelector);
+      if (!container) return;
+      let isTouching = false;
+
+      container.addEventListener('touchstart', () => { isTouching = true; }, { passive: true });
+      container.addEventListener('touchend', () => {
+        if (!isTouching) return;
+        isTouching = false;
+
+        const cards = container.querySelectorAll(cardSelector);
+        if (!cards || cards.length === 0) return;
+
+        const center = container.scrollLeft + container.clientWidth / 2;
+        let closestIndex = 0;
+        let closestDist = Infinity;
+
+        cards.forEach((c, i) => {
+          const cCenter = c.offsetLeft + c.clientWidth / 2;
+          const dist = Math.abs(cCenter - center);
+          if (dist < closestDist) {
+            closestDist = dist;
+            closestIndex = i;
+          }
+        });
+
+        centerCardAtIndex(closestIndex, 'smooth');
+      }, { passive: true });
+    })();
+
+    const container = document.querySelector(containerSelector);
+    if (container) {
+      container.addEventListener('scroll', () => {
+        const cards = container.querySelectorAll(cardSelector);
+        if (!cards || cards.length === 0) return;
+
+        const center = container.scrollLeft + container.clientWidth / 2;
+        let closestIndex = 0;
+        let closestDist = Infinity;
+
+        cards.forEach((c, i) => {
+          const cCenter = c.offsetLeft + c.clientWidth / 2;
+          const dist = Math.abs(cCenter - center);
+          if (dist < closestDist) {
+            closestDist = dist;
+            closestIndex = i;
+          }
+        });
+
+        cards.forEach((card, i) => {
+          card.classList.remove('active', 'inactive');
+          if (i === closestIndex) card.classList.add('active');
+          else card.classList.add('inactive');
+        });
+      }, { passive: true });
+    }
+  })();
+
+
+  // ======================
+  // FADE-IN ON SCROLL ANIMATION
+  // ======================
+  (function () {
+    const elements = document.querySelectorAll('.fade-in-on-scroll');
+    const observer = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) entry.target.classList.add('visible');
+      });
+    }, { threshold: 0.2 });
+
+    elements.forEach(el => observer.observe(el));
+  })();
+
+  // ======================
+  // PROJECT CAROUSEL (ENHANCED VERSION)
+  // ======================
+  (function () {
+    const wrapper = document.getElementById("projectWrapper");
+    const nextBtn = document.getElementById("nextProject");
+    const prevBtn = document.getElementById("prevProject");
+
+    if (!wrapper || !nextBtn || !prevBtn) return;
+
+    function getScrollAmount() {
+      const firstCard = wrapper.querySelector('.project-card');
+      if (!firstCard) return 360;
+      const style = getComputedStyle(wrapper);
+      const gap = parseFloat(style.gap) || 40;
+      return Math.round(firstCard.getBoundingClientRect().width + gap);
+    }
+
+    nextBtn.addEventListener("click", () => {
+      const amt = getScrollAmount();
+      wrapper.scrollBy({ left: amt, behavior: "smooth" });
+    });
+
+    prevBtn.addEventListener("click", () => {
+      const amt = getScrollAmount();
+      wrapper.scrollBy({ left: -amt, behavior: "smooth" });
+    });
+
+    function updateNavState() {
+      prevBtn.disabled = wrapper.scrollLeft <= 5;
+      nextBtn.disabled = wrapper.scrollLeft + wrapper.clientWidth >= wrapper.scrollWidth - 5;
+      prevBtn.style.opacity = prevBtn.disabled ? '0.5' : '1';
+      nextBtn.style.opacity = nextBtn.disabled ? '0.5' : '1';
+      prevBtn.style.cursor = prevBtn.disabled ? 'default' : 'pointer';
+      nextBtn.style.cursor = nextBtn.disabled ? 'default' : 'pointer';
+    }
+
+    wrapper.addEventListener('scroll', () => {
+      window.requestAnimationFrame(updateNavState);
+    });
+
+    window.addEventListener('load', () => {
+      setTimeout(updateNavState, 100);
+    });
+
+    window.addEventListener('resize', () => {
+      setTimeout(updateNavState, 120);
+    });
+  })();
+
+
+  // ======================
+  // PROJECT POPUP (FULL VIEW)
+  // ======================
+  (function() {
+    const seeMoreBtn = document.querySelector('.see-more-btn');
+    const popup = document.getElementById('projectPopup');
+    const closeBtn = document.getElementById('closePopup');
+
+    if (!seeMoreBtn || !popup || !closeBtn) return;
+
+    seeMoreBtn.addEventListener('click', (e) => {
+      e.preventDefault();
+      popup.classList.add('active');
+      document.body.style.overflow = 'hidden';
+    });
+
+    closeBtn.addEventListener('click', () => {
+      popup.classList.remove('active');
+      document.body.style.overflow = '';
+    });
+
+    popup.addEventListener('click', (e) => {
+      if (e.target === popup) {
+        popup.classList.remove('active');
+        document.body.style.overflow = '';
+      }
+    });
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        popup.classList.remove('active');
+        document.body.style.overflow = '';
+      }
+    });
+  })();
+
+
+  // ======================
+  // EXPERIENCE DETAIL POPUP
+  // ======================
+  (function() {
+    const expData = {
+      president: {
+        title: "President",
+        period: "(2023–2024)",
+        org: "PPS Betako Merpati Putih — Jenderal Soedirman University",
+        image: "assets/experience1.jpg",
+        desc: `
+          As the Head of this student organization, I led and managed 18 work programs with a core team of 20 members and an extended committee of 80 members to develop the full potential of our students.<br><br>
+          <strong>Project & Team Management:</strong> Directed the planning, execution, and evaluation of all work programs, ensuring all initiatives were completed on time and achieved their goals.<br><br>
+          <strong>Communication & Stakeholder Relations:</strong> Built and maintained effective communication with board members, general members, coaches, and university officials, fostering a collaborative and productive environment.<br><br>
+          <strong>Member Development:</strong> Developed and optimized competitions and challenges to enhance members' skills and competency.<br><br>
+          <strong>Inter-Organizational Collaboration:</strong> Collaborated with three other universities to strengthen inter-university coordination and generate innovation in organizational development.<br><br>
+          <strong>Large-Scale Project Leadership:</strong> Successfully led a regional branch project in Central Java involving 200 participants over a two-day event, showcasing my ability to manage complex events effectively.
+        `
+      },
+      head: {
+        title: "Head Division",
+        period: "(2022–2024)",
+        org: "Laboratorium Pengembangan IESP — Jenderal Soedirman University",
+        image: "assets/experience2.jpg",
+        desc: `
+          The IESP Development Laboratory is part of the Integrated Laboratory of the Faculty of Economics and Business at Jenderal Soedirman University. The Integrated Laboratory was initiated around 2013 during the tenure of Dr. Haryadi, M.Sc as Dean.<br><br>
+          Established with the goal of bridging the Faculty of Economics and Business with real industry practice, it aims to synchronize theoretical knowledge gained in lectures with practical applications in society and business sectors.<br><br>
+          As Head Division, I was responsible for managing the operational, developmental, and human resource functions to support applied research and student competency development.
+        `
+      },
+      internship: {
+        title: "Internship",
+        period: "(2024)",
+        org: "PT Uba Uhud International & CV Wimi Fu International",
+        image: "assets/experience3.jpg",
+        desc: `
+          Gained practical experience and in-depth knowledge of professional exporting, including the full export business cycle.<br><br>
+          <strong>Key Contributions:</strong><br>
+          • Managed business licensing processes — establishing a PT, obtaining NPWP, and securing NIB.<br>
+          • Analyzed export licensing procedures and optimized logistics via cargo volume calculation.<br>
+          • Developed a corporate identity (name, logo, philosophy, and brand).<br>
+          • Delivered persuasive English product presentations for international buyers.<br><br>
+          This internship honed my understanding of international trade processes and enhanced my professional communication skills.
+        `
+      }
+    };
+
+    const popup = document.getElementById("experiencePopup");
+    const closeBtn = document.getElementById("closeExpPopup");
+    const title = document.getElementById("expPopupTitle");
+    const period = document.getElementById("expPopupPeriod");
+    const org = document.getElementById("expPopupOrg");
+    const image = document.getElementById("expPopupImage");
+    const desc = document.getElementById("expPopupDesc");
+
+    const cards = document.querySelectorAll(".exp-card");
+
+    cards.forEach(card => {
+      card.addEventListener("click", () => {
+        if (card.querySelector("h3").textContent.includes("President")) fillPopup(expData.president);
+        else if (card.querySelector("h3").textContent.includes("Head")) fillPopup(expData.head);
+        else if (card.querySelector("h3").textContent.includes("Internship")) fillPopup(expData.internship);
+      });
+    });
+
+    function fillPopup(data) {
+      title.textContent = data.title;
+      period.textContent = data.period;
+      org.textContent = data.org;
+      image.src = data.image;
+      desc.innerHTML = data.desc;
+      popup.classList.add("active");
+      document.body.style.overflow = "hidden";
+    }
+
+    function closePopup() {
+      popup.classList.remove("active");
+      document.body.style.overflow = "";
+    }
+
+    closeBtn.addEventListener("click", closePopup);
+    popup.addEventListener("click", e => { if (e.target === popup) closePopup(); });
+    document.addEventListener("keydown", e => { if (e.key === "Escape") closePopup(); });
+  })();
+
+
+  // ======================
+  // PROJECT DETAILS POPUP (CUSTOM SECTION)
+  // ======================
+  (function() {
+    const projectDetails = {
+      "Pekan Olahraga Soedirman": {
+        year: "2022",
+        img: "assets/abidin10.JPG",
+        desc: `
+        <p><b>Role:</b> Event Coordinator</p>
+        <ul>
+          <li>Developed and executed technical concepts, event protocols, and SOPs.</li>
+          <li>Led the execution of 13 sports events with 12 staff and 300+ participants.</li>
+          <li>Coordinated with 7 divisions and external organizations.</li>
+          <li>Managed full event schedule and staff performance evaluations.</li>
+        </ul>
+        <p>Being part of the event planning team allowed me to develop a keen eye for detail and the ability to meticulously plan every aspect of an event. Over the three-month planning period, I learned that a thorough conceptualization process is crucial for a successful event. Collaborating with a team of over 100 people was challenging, and while effective communication was a constant priority, some miscommunication was inevitable with such a large group. I learned that conducting post-event evaluations is essential for identifying divisional challenges and for working as a team to ensure smoother operations in future events.</p>
+        `
+      },
+      "Rektor Cup Unsoed": {
+        year: "2022",
+        img: "assets/abidin21.jpg",
+        desc: `
+        <p><b>Role:</b> Event Division Coordinator</p>
+        
+        <p>I was responsible for organizing and delegating tasks across divisions to ensure each team worked efficiently and in alignment with event objectives. 
+
+I coordinated a committee of around 25 members through active and open communication, ensuring that all event activities ran smoothly from preparation to execution. 
+
+In addition, I oversaw the competition involving approximately 100 participants and collaborated closely with the IPSI Banyumas board and the Banyumas Regency referee committee to ensure the event was conducted according to official regulations and competition standards.</p>`
+      },
+      "Kaleidoskop Vol.II x BULOG": {
+        year: "2022",
+        img: "assets/abidin22.jpg",
+        desc: `
+        <p><b>Role:</b> Staff Media</p>
+        <ul>
+          <li>Directed content marketing initiatives and campaign management.</li>
+          <li>Developed creative marketing content to attract wider audiences.</li>
+          <li>Executed promotional strategies across multiple stages.</li>
+        </ul>
+        <p>I organized my first national-scale event, a project that spanned two months from conceptualization to execution. This experience underscored the importance of comprehensive planning for successful event outcomes. Working with a team of experts, I gained significant knowledge in multimedia and learned how strong communication is an essential factor for project success.</p>
+        `
+      },
+      "Lawang Sewu Championship": {
+        year: "2022",
+        img: "assets/abidin11.jpg",
+        desc: `
+        <p><b>Role:</b> Team Manager & Championship Participant</p>
+        <ul>
+          <li>Coordinated a team of 3 officials and 11 participants.</li>
+          <li>Handled logistics for lodging, meals, transportation, and scheduling.</li>
+          <li>Led team to 3rd place overall with multiple medals.</li>
+        </ul>
+        <p>Taking on the dual role of coordinator and participant was an immense challenge that, at times, felt overwhelming. I quickly learned the value of a strong support system and the importance of relying on my talented teammates. We were able to overcome obstacles by helping each other. Ultimately, securing the general champion title in the adult category was a source of great pride and made the challenging 8-hour journey feel entirely worthwhile. This experience was truly rewarding, as I shared moments of sadness, joy, and immense pride with my exceptional team.</p>
+        `
+      },
+      "Kemah Raya MP Cabang Banyumas": {
+        year: "2023",
+        img: "assets/abidin13.JPG",
+        desc: `
+        <p><b>Role:</b> Event Coordinator</p>
+        <ul>
+          <li>Developed and executed a two-day, one-night event series.</li>
+          <li>Managed event assets and created effective SOPs and RAB.</li>
+          <li>Supervised event progress with 200 participants.</li>
+        </ul>
+        <p>Coordinating a district-level event that brought together various stakeholders was a highly rewarding experience. I particularly enjoyed collaborating with individuals from diverse backgrounds. Despite initial challenges, I found that strong teamwork and coordination made my role as Event Coordinator very fulfilling and contributed significantly to my personal and professional growth. This experience reinforced my belief that effective communication is the ultimate key to a successful event.</p>
+        `
+      },
+      "Kaleidoskop Vol.II x Bank Indonesia": {
+        year: "2023",
+        img: "assets/abidin12.jpg",
+        desc: `
+        <p><b>Role:</b> Media Coordinator</p>
+        <ul>
+          <li>Directed content marketing initiatives, campaign management, and scriptwriting.</li>
+          <li>Led a three-person multimedia team for all event media needs.</li>
+          <li>Partnered with student associations to produce creative</li>
+          <li> Developed creative event marketing content to attract wider audiences.</li>
+        </ul>
+        <p>My role as Multimedia Coordinator for a memorable national-level event was particularly impactful. It was a significant challenge that required me to not only oversee content production but also to ensure the consistency of all materials created by my three-person team. I learned a valuable lesson in this role: creativity flourishes with demand, and the more you are relied upon, the more you grow.</p>
+        `
+      },
+      "Mid Year International Conference": {
+        year: "2024",
+        img: "assets/abidin20.JPG",
+        desc: `
+        <p><b>Role:</b> Committee Member</p>
+        <ul>
+          <li>Executed activities in strict adherence to SOP.</li>
+          <li>Served as moderator for "call of paper" session.</li>
+          <li>Facilitated communication using English.</li>
+        </ul>
+        <p>My first experience as a moderator for an international event, though confined to a specific setting, was a valuable challenge. It tested my ability to effectively guide presenters and their presentations using English. When an unexpected issue arose, I was momentarily unsure, but I quickly took control of the situation by identifying the most effective solution in that moment, without wasting any time. This experience solidified my skills in problem-solving and on-the-spot decision-making.</p>
+        `
+      },
+      "Coaching Clinic Pengda Jateng": {
+        year: "2022",
+        img: "assets/abidin18.JPG",
+        desc: `
+        <p><b>Role:</b> Training Participant</p>
+        <p>I participated in a two-day training for Pencak Silat coaches, focusing on professional development. During the training, i was able to expand my coaching knowledge. I found the experience incredibly rewarding, as it allowed me to both acquire new knowledge and exchange insights with fellow practitioners.</p>
+        `
+      },
+      "Soedirman Student Summit": {
+        year: "2023-2024",
+        img: "assets/abidin17.JPG",
+        desc: `
+        <p><b>Role:</b> Participant</p>
+        <p>I performed a demonstration at the Soedirman Student Summit, the orientation event for new students at Jenderal Soedirman University, with the aim of promoting a student club to attract new members. Taking on the dual role of performance coordinator and a performer myself presented a unique challenge. I learned valuable lessons in coordinating a team and managing my own performance to ensure we delivered an impactful show.My first performance was an incredibly nerve-wracking moment, as it was my first time performing in front of an audience of more than 7,000 new students. Learning to overcome anxiety and nervousness pushed me to perform with greater confidence. My second-year performance was a significantly different experience, as I was tasked with being both the on-stage host and a performer. Speaking in front of over 8,000 people for the first time was a major challenge, but I learned to manage my nervousness over time, allowing me to deliver a strong performance.</p>
+        `
+      },
+      "Commite POPDA dan O2SN Banyumas": {
+        year: "2024",
+        img: "assets/abidin19.jpg",
+        desc: `
+        <p><b>Role:</b> Committee Member</p>
+        <ul>
+          <li>Managed participant data collection for over 800 students using Microsoft Excel.</li>
+          <li>Coordinated with multiple divisions to facilitate event execution.</li>
+          <li> Collaborated with the Department of Education to disseminate information about the championships.</li>
+        </ul>
+        <p>As a member of the event's team provided valuable insight into division-specific workloads. I learned to manage pressure effectively and found that team collaboration is not just about personal performance, but about actively supporting and assisting others.</p>
+        `
+      },
+      "Assistant Coach Extracurricular": {
+        year: "2024",
+        img: "assets/abidin16.jpg",
+        desc: `
+        <p><b>Role:</b> Assistant Coach</p>
+        <ul>
+          <li>Conducted individual and team training sessions at various schools, including SD Al Irsyad Al Islamiyyah 1&2 Purwokerto, SMA N 5 Purwokerto, and Jenderal Soedirman University.</li>
+          <li>Mentored students in the development of their potential in non-academic fields.</li>
+          <li> Developed and delivered two-hour training modules to groups of 15-20 participants, ensuring impactful and measurable learning outcomes.</li>
+          <li> Provided constructive feedback and practical assignments to help participants apply their knowledge and improve their skills.</li>
+          <li> Managed group dynamics and maintained discipline among students. </li> 
+        </ul>
+        `
+      },
+      "Drafting Assistant RIPJPID Purbalingga": {
+        year: "2024",
+        img: "assets/abidin22.jpg",
+        desc: `
+        <p><b>Role:</b> Assistant Drafter</p>
+        <p>As an Assistant Drafter in the Regional Long-Term Infrastructure Development Master Plan (RIPJPID) project for Purbalingga Regency in 2024, I was involved in data analysis using Microsoft Excel to support the preparation of accurate and evidence-based planning documents. 
+
+I was also responsible for drafting structured and comprehensive reports using Microsoft Word, ensuring that the content was organized systematically and easy to understand.
+
+In addition, I actively collaborated and maintained effective communication with supervising lecturers and other drafting team members, both through online meetings and in-person discussions, to ensure that the outcomes aligned with the established direction and drafting standards.</p>
+        `
+      },
+      "Enumerator LPPM Unsoed": {
+        year: "2024",
+        img: "assets/abidin15.jpg",
+        desc: `
+        <p><b>Role:</b> Enumerator</p>
+        <p>As an Enumerator in a research project organized by the Institute for Research and Community Service (LPPM) of Jenderal Soedirman University in 2024, I was responsible for collecting primary data through direct interviews with respondents using structured research questionnaires. 
+
+Throughout the process, I ensured that all collected data were accurate, complete, and aligned with the established research guidelines. I also maintained effective communication with respondents to create an open and comfortable interview atmosphere while upholding research ethics.
+
+The collected data were then processed and systematically reported to support further analysis and the preparation of the final research report.</p>
+        `
+      },
+      "Personal Project @wontonroronoa": {
+        year: "2024",
+        img: "assets/abidin14.jpg",
+        desc: `
+        <p><b>Role:</b> Business Owner</p>
+        <ul>
+          <li>Managed the production and distribution of 12 types of snacks to 5 retail stores in Purwokerto, including Eco 21 and Queen Bakery Purwokerto.</li>
+          <li>Optimized product marketing strategies to expand market share and significantly increase product sales.</li>
+          <li> Generated monthly sales of approximately 200 packages, with an average net profit of Rp1.5 million.</li>
+           
+        </ul>
+        `
+      }
+    };
+
+    const projectCards = document.querySelectorAll(".project-card");
+    const detailPopup = document.getElementById("detailPopup");
+    const detailImg = document.getElementById("detailImage");
+    const detailTitle = document.getElementById("detailTitle");
+    const detailYear = document.getElementById("detailYear");
+    const detailDesc = document.getElementById("detailDescription");
+    const closeDetail = document.getElementById("closeDetail");
+
+    projectCards.forEach(card => {
+      card.addEventListener("click", () => {
+        const title = card.querySelector(".card-title h3").textContent.trim();
+        const data = projectDetails[title];
+
+        if (data) {
+          detailImg.src = data.img;
+          detailTitle.textContent = title;
+          detailYear.textContent = `Year: ${data.year}`;
+          detailDesc.innerHTML = data.desc;
+
+          detailPopup.classList.add("active");
+        }
+      });
+    });
+
+    closeDetail.addEventListener("click", () => {
+      detailPopup.classList.remove("active");
+    });
+
+    window.addEventListener("click", (e) => {
+      if (e.target === detailPopup) {
+        detailPopup.classList.remove("active");
+      }
+    });
+  })();
+</script>
+
+
+
+  </body>
+</html>
